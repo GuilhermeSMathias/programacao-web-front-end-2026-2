@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="api.css">
     <title>Document</title>
 </head>
 <body>
@@ -99,5 +100,26 @@
         </div>
     </div>
 </div>
+
+ <section id="busca-api">
+    <h2>Notícias do espaço</h2>
+
+    <form id="formulario-busca" novalidate>
+        <label for="campo-busca">Buscar artigos (em inglês)</label>
+        <div class="linha-busca">
+            <input type="text" id="campo-busca" placeholder="Ex.: mars">
+            <button type="submit">Buscar</button>
+        </div>
+        <p id="mensagem-validacao" class="mensagem-validacao" aria-live="polite"></p>
+    </form>
+
+    <p id="mensagem-status" class="mensagem-status" aria-live="polite"></p>
+    <div id="resultados" class="resultados"></div>
+
+    <h2>Meus favoritos</h2>
+    <p id="mensagem-favoritos" class="mensagem-status"></p>
+    <ul id="lista-favoritos" class="lista-favoritos"></ul>
+ </section>
+<script src="script.js"></script>
 </body>
 </html>
