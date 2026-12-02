@@ -189,6 +189,8 @@ function formatarData(textoData) {
 
     return data.toLocaleDateString("pt-BR");
 }
+
+
 function lerFavoritos() {
     try {
         const texto = localStorage.getItem(CHAVE_FAVORITOS);
