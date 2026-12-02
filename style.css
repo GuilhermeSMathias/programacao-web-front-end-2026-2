@@ -195,3 +195,185 @@ ul li {
     font-weight: bold;
     color: white;
 }
+
+#busca-api {
+    max-width: 900px;
+    margin: 50px auto 30px auto;
+    padding: 20px;
+    font-family: arial;
+    background-color: #f6f6f6;
+    border-radius: 20px;
+    box-shadow: 0px 4px 10px rgb(0, 0, 0, .2);
+}
+
+#busca-api h2 {
+    margin: 0 0 15px 0;
+    font-size: 20px;
+}
+
+#busca-api .mensagem-status {
+    margin-top: 0;
+}
+
+#busca-api label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+#busca-api .linha-busca {
+    display: flex;
+    gap: 8px;
+}
+
+#busca-api input {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#busca-api button {
+    padding: 8px 16px;
+    font-size: 14px;
+    font-family: arial;
+    font-weight: bold;
+    color: white;
+    background-color: #026DFF;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#busca-api button:hover {
+    filter: brightness(85%);
+}
+
+#busca-api .mensagem-validacao {
+    min-height: 16px;
+    margin: 6px 0 0 0;
+    font-size: 13px;
+    color: #c00000;
+}
+
+#busca-api .mensagem-status {
+    margin: 15px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+#busca-api .resultados {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+#busca-api .card {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 10px;
+    border-top: 4px solid #026DFF;
+    overflow: hidden;
+    box-shadow: 0px 2px 6px rgb(0, 0, 0, .15);
+}
+
+#busca-api .card-conteudo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+    padding: 12px;
+}
+
+#busca-api .card-cve {
+    align-self: flex-start;
+    padding: 3px 8px;
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: bold;
+    color: #026DFF;
+    background-color: #e6f0ff;
+    border-radius: 5px;
+}
+
+#busca-api .card-titulo {
+    margin: 0;
+    font-size: 15px;
+}
+
+#busca-api .card-produto {
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+}
+
+#busca-api .card-data {
+    font-size: 12px;
+    color: #777;
+}
+
+#busca-api .card-resumo {
+    margin: 0;
+    font-size: 13px;
+    line-height: 18px;
+    flex: 1;
+}
+
+#busca-api .card-alerta {
+    align-self: flex-start;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    background-color: #c00000;
+    border-radius: 5px;
+}
+
+#busca-api a {
+    font-size: 13px;
+    color: #026DFF;
+}
+
+#busca-api .botao-favoritar {
+    align-self: flex-start;
+}
+
+#busca-api .botao-favoritar:disabled {
+    background-color: #1C7928;
+    cursor: default;
+    filter: none;
+}
+
+#busca-api ul,
+#busca-api li {
+    font-size: 14px;
+    font-weight: normal;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: none;
+}
+
+#busca-api .lista-favoritos li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+#busca-api .favorito-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#busca-api .lista-favoritos button {
+    background-color: #c00000;
+}
