@@ -189,3 +189,132 @@ function formatarData(textoData) {
 
     return data.toLocaleDateString("pt-BR");
 }
+function lerFavoritos() {
+    try {
+        const texto = localStorage.getItem(CHAVE_FAVORITOS);
+
+        if (texto === null) {
+            return [];
+        }
+
+        const lista = JSON.parse(texto);
+
+        if (Array.isArray(lista)) {
+            return lista;
+        }
+
+        return [];
+    } catch (erro) {
+        return [];
+    }
+}
+
+function gravarFavoritos(lista) {
+    localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify(lista));
+}
+
+function ehFavorito(cveID) {
+    const favoritos = lerFavoritos();
+
+    for (const item of favoritos) {
+        if (item.cveID === cveID) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function salvarFavorito(vulnerabilidade) {
+    if (ehFavorito(vulnerabilidade.cveID)) {
+        return;
+    }
+
+    const favoritos = lerFavoritos();
+
+    favoritos.push({
+        cveID: vulnerabilidade.cveID,
+        vulnerabilityName: vulnerabilidade.vulnerabilityName,
+        vendorProject: vulnerabilidade.vendorProject,
+        product: vulnerabilidade.product,
+        dateAdded: vulnerabilidade.dateAdded
+    });
+
+    gravarFavoritos(favoritos);
+}
+
+function removerFavorito(cveID) {
+    const favoritos = lerFavoritos();
+
+    const novaLista = favoritos.filter(function (item) {
+        return item.cveID !== cveID;
+    });
+
+    gravarFavoritos(novaLista);
+    listarFavoritos();
+    reativarBotaoFavoritar(cveID);
+}
+
+function reativarBotaoFavoritar(cveID) {
+    const botoes = areaResultados.querySelectorAll(".botao-favoritar");
+
+    for (const botao of botoes) {
+        if (botao.dataset.id === cveID) {
+            botao.textContent = "Favoritar";
+            botao.disabled = false;
+        }
+    }
+}
+
+function listarFavoritos() {
+    const favoritos = lerFavoritos();
+
+    listaFavoritos.textContent = "";
+
+    if (favoritos.length === 0) {
+        mensagemFavoritos.textContent = "Você ainda não tem favoritos.";
+        return;
+    }
+
+    mensagemFavoritos.textContent = "";
+
+    for (const favorito of favoritos) {
+        listaFavoritos.appendChild(criarItemFavorito(favorito));
+    }
+}
+
+function criarItemFavorito(favorito) {
+    const item = document.createElement("li");
+
+    const informacoes = document.createElement("div");
+    informacoes.className = "favorito-info";
+
+    let titulo;
+    if (favorito.cveID) {
+        titulo = document.createElement("a");
+        titulo.href = URL_DETALHE + favorito.cveID;
+        titulo.target = "_blank";
+        titulo.rel = "noopener noreferrer";
+    } else {
+        titulo = document.createElement("span");
+    }
+    titulo.textContent = (favorito.cveID || "") + " — " + (favorito.vulnerabilityName || "Sem título");
+    informacoes.appendChild(titulo);
+
+    const detalhes = document.createElement("span");
+    detalhes.className = "card-data";
+    detalhes.textContent = (favorito.vendorProject || "?") + " — " + (favorito.product || "?") + " · " + formatarData(favorito.dateAdded);
+    informacoes.appendChild(detalhes);
+
+    item.appendChild(informacoes);
+
+    const botaoRemover = document.createElement("button");
+    botaoRemover.type = "button";
+    botaoRemover.textContent = "Remover";
+    botaoRemover.addEventListener("click", function () {
+        removerFavorito(favorito.cveID);
+    });
+    item.appendChild(botaoRemover);
+
+    return item;
+}
