@@ -320,3 +320,5 @@ function criarItemFavorito(favorito) {
 
     return item;
 }
+
+listarFavoritos();
